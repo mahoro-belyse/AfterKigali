@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
+import AccountItems from './AccountItems'
 
 const LINKS = [
   { to: '/', label: 'Home', end: true },
@@ -72,6 +73,7 @@ export default function Header() {
                 </NavLink>
               </li>
             ))}
+            <AccountItems onNavigate={() => setOpen(false)} />
           </ul>
         </nav>
       </div>

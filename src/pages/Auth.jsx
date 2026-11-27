@@ -69,10 +69,7 @@ export default function Auth({ mode }) {
           : 'Sign in to open your weekly club plan.'}
       </p>
 
-      <p className="mt-4 rounded-2xl bg-butter p-4 text-sm text-cocoa">
-        This is a sample sign-in. Accounts are saved in this browser only, nothing is sent to a server, and we ask for
-        no email or real name. Please choose a password that you do not use anywhere else.
-      </p>
+      
 
       {errorList.length > 0 && (
         <div
@@ -106,7 +103,7 @@ export default function Auth({ mode }) {
           />
           {isRegister && (
             <p id="a-username-help" className="mt-1 text-sm">
-              3 to 20 letters, numbers, dashes, or underscores. Please do not use your real name.
+              3 to 20 letters, numbers, dashes, or underscores. 
             </p>
           )}
         </div>

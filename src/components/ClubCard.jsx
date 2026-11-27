@@ -1,6 +1,7 @@
 import { CalendarDays, Mail, MapPin } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { getActivity } from '../data/activities.js'
+import AddToPlanButton from './AddToPlanButton.jsx'
 
 const money = new Intl.NumberFormat('en-US')
 
@@ -62,11 +63,12 @@ export default function ClubCard({ club }) {
         )}
 
         <Link
-          to="/clubs"
+          to="/clubs/${club.id}"
           className="font-semibold text-raspberry-dark underline underline-offset-4 hover:text-cocoa"
         >
           View club<span className="sr-only">: {club.name}</span>
         </Link>
+         <AddToPlanButton club={club} />
       </div>
     </article>
   )

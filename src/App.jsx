@@ -5,6 +5,9 @@ import Home from './pages/Home.jsx'
 import Clubs from './pages/Clubs.jsx'
 import About from './pages/About.jsx'
 import NotFound from './pages/NotFound.jsx'
+import ClubDetail from './pages/ClubDetail.jsx'
+import Plan from './pages/Plan.jsx'
+import Auth from './pages/Auth.jsx'
 
 export default function App() {
   return (
@@ -23,6 +26,10 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/clubs" element={<Clubs />} />
           <Route path="/about" element={<About />} />
+          <Route path="/clubs/:id" element={<ClubDetail />} />
+          <Route path="/plan" element={<Plan />} />
+          <Route path="/login" element={<Auth mode="login" />} />
+          <Route path="/register" element={<Auth mode="register" />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

@@ -5,11 +5,16 @@
     "activity": "coding",
     "ageMin": 10,
     "ageMax": 13,
-    "days": ["Tuesday", "Thursday"],
+    "days": [
+      "Tuesday",
+      "Thursday"
+    ],
     "area": "Kimihurura",
     "description": "Build simple games and websites with friendly mentors.",
     "priceMonthly": 20000,
-    "contact": "codelab@gmail.com"
+    "contact": "codelab@example.com",
+    "startTime": "16:00",
+    "endTime": "17:30"
   },
   {
     "id": "club-002",
@@ -17,11 +22,15 @@
     "activity": "art",
     "ageMin": 6,
     "ageMax": 9,
-    "days": ["Saturday"],
+    "days": [
+      "Saturday"
+    ],
     "area": "Kacyiru",
     "description": "Painting, drawing, and craft sessions for young artists.",
     "priceMonthly": 15000,
-    "contact": "artstudio@gmail.com"
+    "contact": "artstudio@example.com",
+    "startTime": "09:00",
+    "endTime": "11:00"
   },
   {
     "id": "club-003",
@@ -29,11 +38,16 @@
     "activity": "music",
     "ageMin": 14,
     "ageMax": 18,
-    "days": ["Wednesday", "Friday"],
+    "days": [
+      "Wednesday",
+      "Friday"
+    ],
     "area": "Remera",
     "description": "Learn drums, guitar, and keyboard, then play together.",
     "priceMonthly": 25000,
-    "contact": "musiccircle@gmail.com"
+    "contact": "musiccircle@example.com",
+    "startTime": "16:30",
+    "endTime": "18:00"
   },
   {
     "id": "club-004",
@@ -41,11 +55,16 @@
     "activity": "sports",
     "ageMin": 10,
     "ageMax": 13,
-    "days": ["Monday", "Wednesday"],
+    "days": [
+      "Monday",
+      "Wednesday"
+    ],
     "area": "Nyarutarama",
     "description": "Skills training and friendly matches after school.",
     "priceMonthly": 18000,
-    "contact": "swiftfeet@gmail.com"
+    "contact": "swiftfeet@example.com",
+    "startTime": "16:30",
+    "endTime": "18:00"
   },
   {
     "id": "club-005",
@@ -53,11 +72,16 @@
     "activity": "dance",
     "ageMin": 14,
     "ageMax": 18,
-    "days": ["Thursday", "Friday"],
+    "days": [
+      "Thursday",
+      "Friday"
+    ],
     "area": "Kicukiro",
     "description": "Hip hop and traditional dance, from basics to showcase.",
     "priceMonthly": 12000,
-    "contact": "dancecrew@gmail.com"
+    "contact": "dancecrew@example.com",
+    "startTime": "17:00",
+    "endTime": "18:30"
   },
   {
     "id": "club-006",
@@ -65,11 +89,15 @@
     "activity": "tutoring",
     "ageMin": 10,
     "ageMax": 13,
-    "days": ["Saturday"],
+    "days": [
+      "Saturday"
+    ],
     "area": "Kimironko",
     "description": "Homework help and small-group maths and science tutoring.",
     "priceMonthly": 10000,
-    "contact": "brightminds@gmail.com"
+    "contact": "brightminds@example.com",
+    "startTime": "10:00",
+    "endTime": "12:00"
   },
   {
     "id": "club-007",
@@ -77,11 +105,15 @@
     "activity": "robotics-science",
     "ageMin": 10,
     "ageMax": 13,
-    "days": ["Tuesday"],
+    "days": [
+      "Tuesday"
+    ],
     "area": "Gikondo",
     "description": "Build and program small robots and run simple experiments.",
     "priceMonthly": 22000,
-    "contact": "sparklab@gmail.com"
+    "contact": "sparklab@example.com",
+    "startTime": "16:30",
+    "endTime": "18:00"
   },
   {
     "id": "club-008",
@@ -89,10 +121,14 @@
     "activity": "drama-debate",
     "ageMin": 14,
     "ageMax": 18,
-    "days": ["Wednesday"],
+    "days": [
+      "Wednesday"
+    ],
     "area": "Nyamirambo",
     "description": "Acting, public speaking, and debate practice.",
     "priceMonthly": 14000,
-    "contact": "stagevoices@gmail.com"
+    "contact": "stagevoices@example.com",
+    "startTime": "15:30",
+    "endTime": "17:00"
   }
 ]
