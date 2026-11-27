@@ -74,7 +74,7 @@ export default function About() {
             <p>Kigali, Rwanda</p>
             <p>
               Email:{' '}
-              <a className="font-semibold text-raspberry-dark underline underline-offset-4" href="mailto:hello@example.com">
+              <a className="font-semibold text-raspberry-dark no-underline underline-offset-4" href="mailto:hello@example.com">
                 AfterKigali1@gmail.com
               </a>
             </p>
