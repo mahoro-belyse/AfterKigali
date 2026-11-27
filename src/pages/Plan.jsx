@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import usePageTitle from '../hooks/usePageTitle.js'
-import clubs from '../data/clubs.json'
+import { useClubs } from '../context/ClubsContext.jsx'
+import { ClubsError, ClubsLoading } from '../components/DataStatus.jsx'
 import { useAuth } from '../context/AuthContext.jsx'
 import { usePlan } from '../context/PlanContext.jsx'
 import { WEEK_DAYS, findClashes, planByDay, timeRange, totalMonthly } from '../lib/plan.js'
@@ -11,6 +12,7 @@ export default function Plan() {
   usePageTitle('My weekly plan | AfterClass Kigali')
   const { user } = useAuth()
   const { ids, remove, clear } = usePlan()
+  const { status, clubs, error, reload } = useClubs()
 
   if (!user) {
     return (
@@ -24,6 +26,17 @@ export default function Plan() {
           <Link to="/register" state={{ from: '/plan' }} className="rounded-xl border-2 border-raspberry-dark px-6 py-3 font-semibold text-raspberry-dark hover:bg-rose">
             Create an account
           </Link>
+        </div>
+      </div>
+    )
+  }
+
+  if (status !== 'ready') {
+    return (
+      <div className="mx-auto max-w-6xl px-4 pb-4 pt-4 md:px-6">
+        <h1 className="text-4xl font-semibold md:text-5xl">My weekly plan</h1>
+        <div className="mt-6">
+          {status === 'error' ? <ClubsError error={error} onRetry={reload} /> : <ClubsLoading count={3} />}
         </div>
       </div>
     )

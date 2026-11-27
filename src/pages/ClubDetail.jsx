@@ -1,7 +1,8 @@
 import { CalendarDays, Clock, Mail, MapPin, Users } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
 import usePageTitle from '../hooks/usePageTitle.js'
-import clubs from '../data/clubs.json'
+import { useClubs } from '../context/ClubsContext.jsx'
+import { ClubsError, ClubsLoading } from '../components/DataStatus.jsx'
 import { getActivity } from '../data/activities.js'
 import { useAuth } from '../context/AuthContext.jsx'
 import { usePlan } from '../context/PlanContext.jsx'
@@ -12,10 +13,25 @@ const money = new Intl.NumberFormat('en-US')
 
 export default function ClubDetail() {
   const { id } = useParams()
+  const { status, clubs, error, reload } = useClubs()
   const club = clubs.find((c) => c.id === id)
   const { user } = useAuth()
   const { ids, has } = usePlan()
-  usePageTitle(club ? `${club.name} | AfterClass Kigali` : 'Club not found | AfterClass Kigali')
+  usePageTitle(
+    club
+      ? `${club.name} | AfterClass Kigali`
+      : status === 'ready'
+        ? 'Club not found | AfterClass Kigali'
+        : 'Club | AfterClass Kigali',
+  )
+
+  if (status !== 'ready') {
+    return (
+      <div className="mx-auto max-w-6xl px-4 pb-4 pt-4 md:px-6">
+        {status === 'error' ? <ClubsError error={error} onRetry={reload} /> : <ClubsLoading count={2} />}
+      </div>
+    )
+  }
 
   if (!club) {
     return (
