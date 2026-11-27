@@ -14,9 +14,9 @@ export default function Footer() {
         <nav aria-label="Footer">
           <h2 className="font-display text-lg font-semibold">Pages</h2>
           <ul className="mt-2 space-y-1">
-            <li><Link className="underline" to="/">Home</Link></li>
-            <li><Link className="underline" to="/clubs">Clubs</Link></li>
-            <li><Link className="underline" to="/about">About</Link></li>
+            <li><Link className="no-underline" to="/">Home</Link></li>
+            <li><Link className="no-underline" to="/clubs">Clubs</Link></li>
+            <li><Link className="no-underline" to="/about">About</Link></li>
           </ul>
         </nav>
 
@@ -27,7 +27,7 @@ export default function Footer() {
     <p>Kigali, Rwanda</p>
     <p className="mt-2">
       Email:{' '}
-      <a className="underline" href="mailto:hello@example.com">AfterKigali1@gmail.com</a>
+      <a className="no-underline" href="mailto:hello@example.com">AfterKigali1@gmail.com</a>
     </p>
   </address>
   
