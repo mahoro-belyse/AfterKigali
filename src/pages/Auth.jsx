@@ -7,11 +7,15 @@ import { MIN_PASSWORD } from '../lib/auth.js'
 const fieldClass = 'w-full rounded-xl border border-cocoa/30 bg-white px-3 py-2.5 text-cocoa'
 const labelClass = 'mb-1 block text-sm font-semibold'
 
-// One file for both pages: /login and /register use this component with a different "mode".
+
 export default function Auth({ mode }) {
   const isRegister = mode === 'register'
-  usePageTitle(`${isRegister ? 'Register' : 'Sign in'} | AfterClass Kigali`)
-
+ usePageTitle(
+                `${isRegister ? 'Register' : 'Sign in'} | AfterClass Kigali`,
+                isRegister
+                  ? 'Create a sample account to build your weekly club plan. No email or real name needed.'
+                  : 'Sign in to AfterClass Kigali to open your weekly club plan and see your monthly total.',
+              )
   const { user, login, register } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()

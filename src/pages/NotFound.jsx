@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import usePageTitle from '../hooks/usePageTitle.js'
 
 export default function NotFound() {
-  usePageTitle('Page not found | AfterClass Kigali')
+ usePageTitle('Page not found | AfterClass Kigali', 'This page could not be found. Go back to the AfterClass Kigali home page or browse the clubs.')
   return (
     <div className="mx-auto max-w-6xl px-4 py-12">
       <h1 className="text-4xl font-semibold">Page not found</h1>

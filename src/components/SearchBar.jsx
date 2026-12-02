@@ -2,7 +2,7 @@ import { useNavigate } from 'react-router-dom'
 import { ACTIVITIES, AGE_GROUPS, AREAS } from '../data/activities.js'
 
 const fieldClass =
-  'w-full rounded-xl border border-rose bg-white px-3 py-3 text-cocoa placeholder:text-cocoa/70 md:rounded-none md:border-0 md:border-r md:border-rose'
+  'w-full rounded-xl border border-rose bg-white px-3 py-3 text-cocoa placeholder:text-cocoa/80 md:rounded-none md:border-0 md:border-r md:border-rose'
 
 export default function SearchBar() {
   const navigate = useNavigate()

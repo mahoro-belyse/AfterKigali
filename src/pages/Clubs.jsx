@@ -17,7 +17,7 @@ import {
 } from '../lib/filterClubs.js'
 
 export default function Clubs() {
-  usePageTitle('Clubs | AfterClass Kigali')
+  usePageTitle('Clubs | AfterClass Kigali', 'Search and filter after-school clubs in Kigali by activity, age group, day, area, and monthly budget.')
   const { status, clubs, skipped, error, reload } = useClubs()
   const [params, setParams] = useSearchParams()
   const [filtersOpen, setFiltersOpen] = useState(false)

@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 
-// When the visitor moves to another page: scroll to the top, move focus to the main content,
-// and announce the new page title to screen readers. Changing only the filters does nothing.
+
 export default function RouteAnnouncer() {
   const { pathname } = useLocation()
   const previous = useRef(pathname)

@@ -6,7 +6,7 @@ import ActivityStrip from '../components/ActivityStrip.jsx'
 import FeaturedClubs from '../components/FeaturedClubs.jsx'
 
 export default function Home() {
-  usePageTitle('AfterClass Kigali | Find after-school clubs')
+ usePageTitle('AfterClass Kigali | Find after-school clubs', 'Find after-school clubs in Kigali. Search by activity, age, day, area, and monthly price, then build a weekly plan.')
 
   return (
     <>

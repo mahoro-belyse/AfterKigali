@@ -10,7 +10,7 @@ const STEPS = [
 ]
 
 export default function About() {
-  usePageTitle('About | AfterClass Kigali')
+  usePageTitle('About | AfterClass Kigali', 'Why AfterClass Kigali exists, how to use it, and how to get in touch. All listings are sample information.')
 
   return (
     <div className="mx-auto max-w-6xl space-y-14 px-4 pb-4 pt-4 md:px-6">

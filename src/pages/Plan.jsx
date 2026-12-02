@@ -9,7 +9,7 @@ import { WEEK_DAYS, findClashes, planByDay, timeRange, totalMonthly } from '../l
 const money = new Intl.NumberFormat('en-US')
 
 export default function Plan() {
-  usePageTitle('My weekly plan | AfterClass Kigali')
+   usePageTitle('My weekly plan | AfterClass Kigali', 'Your weekly club timetable, with the monthly total and a warning when two clubs overlap in time.')
   const { user } = useAuth()
   const { ids, remove, clear } = usePlan()
   const { status, clubs, error, reload } = useClubs()
