@@ -5,6 +5,7 @@ import Home from './pages/Home.jsx'
 import Clubs from './pages/Clubs.jsx'
 import About from './pages/About.jsx'
 import NotFound from './pages/NotFound.jsx'
+import RouteAnnouncer from './components/RouteAnnouncer.jsx'
 
 import Plan from './pages/Plan.jsx'
 import Auth from './pages/Auth.jsx'
@@ -20,6 +21,7 @@ export default function App() {
       >
         Skip to main content
       </a>
+      <RouteAnnouncer />
       <Header />
       <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
         <Routes>

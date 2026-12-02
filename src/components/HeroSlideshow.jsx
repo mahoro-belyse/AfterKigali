@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { Pause, Play } from 'lucide-react'
 
 const INTERVAL_MS = 6000
 
@@ -97,14 +98,15 @@ function usePrefersReducedMotion() {
 
 export default function HeroSlideshow() {
   const [index, setIndex] = useState(0)
+  const [paused, setPaused] = useState(false)
   const reducedMotion = usePrefersReducedMotion()
 
 
   useEffect(() => {
-    if (reducedMotion) return
+   if (reducedMotion || paused) return
     const id = setInterval(() => setIndex((i) => (i + 1) % SLIDES.length), INTERVAL_MS)
     return () => clearInterval(id)
-  }, [reducedMotion])
+  }, [reducedMotion, paused])
 
   const slide = SLIDES[index]
 
@@ -167,14 +169,27 @@ export default function HeroSlideshow() {
         </div>
 
        
-        <div aria-hidden="true" className="mt-8 flex gap-2">
-          {SLIDES.map((s, i) => (
-            <span
-              key={s.id}
-              className={`h-2.5 w-2.5 rounded-full ${i === index ? 'bg-butter' : 'bg-white/50'}`}
-            />
-          ))}
-        </div>
+         <div className="mt-8 flex items-center gap-4">
+         {/* Indicator only: not clickable */}
+         <div aria-hidden="true" className="flex gap-2">
+           {SLIDES.map((s, i) => (
+             <span
+               key={s.id}
+               className={`h-2.5 w-2.5 rounded-full ${i === index ? 'bg-butter' : 'bg-white/50'}`}
+             />
+           ))}
+         </div>
+         {!reducedMotion && (
+           <button
+             type="button"
+             onClick={() => setPaused((p) => !p)}
+             aria-label={paused ? 'Play slideshow' : 'Pause slideshow'}
+             className="grid h-9 w-9 place-items-center rounded-full bg-white/20 hover:bg-white/30"
+           >
+             {paused ? <Play aria-hidden="true" size={16} /> : <Pause aria-hidden="true" size={16} />}
+           </button>
+         )}
+       </div>
       </div>
     </section>
   )
