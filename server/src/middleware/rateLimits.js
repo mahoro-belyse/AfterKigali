@@ -1,8 +1,6 @@
 import rateLimit from 'express-rate-limit';
 import { config } from '../config.js';
 
-// express-rate-limit sends its own 429 by default; we override the body
-// so it matches the required error shape.
 function makeLimiter(limit, windowMs = 60_000) {
   return rateLimit({
     windowMs,

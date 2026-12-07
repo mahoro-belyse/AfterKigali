@@ -1,6 +1,3 @@
-// Wraps a zod schema. If parsing fails, throws a VALIDATION_ERROR HttpError
-// with `fields` per bad field. Unknown body fields are rejected because we
-// use `.strict()` on body schemas in the routes.
 import { HttpError } from '../utils/httpError.js';
 
 export function validateBody(schema) {

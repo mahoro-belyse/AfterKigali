@@ -1,6 +1,3 @@
-// server/src/middleware/errorHandler.js
-
-// 1. Handle unknown API routes
 export function notFoundHandler(_req, res) {
   res.status(404).json({
     error: { code: 'NOT_FOUND', message: 'That API route does not exist.' },
