@@ -1,6 +1,3 @@
-// Loads the club list from public/data/clubs.json and checks every record.
-// Text from the file is only ever shown as plain text, never as HTML.
-// Nothing secret belongs in this file or in the data file: everything here is public.
 import { ACTIVITIES } from '../data/activities.js'
 import { WEEK_DAYS } from './plan.js'
 import { USE_BACKEND } from './api.js'
@@ -10,10 +7,12 @@ const TIMEOUT_MS = 8000
 
 const ACTIVITY_IDS = ACTIVITIES.map((a) => a.id)
 
-export class DataError extends Error {
+// Renamed from DataError to ClubsError to match your other files
+export class ClubsError extends Error {
   constructor(kind, message) {
     super(message)
     this.kind = kind // 'network' | 'http' | 'parse' | 'shape' | 'timeout'
+    this.name = 'ClubsError'
   }
 }
 
@@ -55,7 +54,7 @@ export function validateClub(raw) {
 }
 
 export function validateClubs(raw) {
-  if (!Array.isArray(raw)) throw new DataError('shape', 'The club data is not a list.')
+  if (!Array.isArray(raw)) throw new ClubsError('shape', 'The club data is not a list.')
 
   const clubs = []
   const skipped = []
@@ -79,21 +78,26 @@ export async function loadClubs() {
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS)
   try {
-    const response = await fetch(USE_BACKEND ? '/api/clubs' : DATA_URL, { signal: controller.signal, cache: 'no-store' })
-    if (!response.ok) throw new DataError('http', `The server answered ${response.status}.`)
+    // FIXED: Pointing to the full backend URL if in backend mode
+    const url = USE_BACKEND 
+      ? `${import.meta.env.VITE_API_URL}/api/clubs` 
+      : DATA_URL;
+
+    const response = await fetch(url, { signal: controller.signal, cache: 'no-store' })
+    if (!response.ok) throw new ClubsError('http', `The server answered ${response.status}.`)
 
     let json
     try {
       json = await response.json()
     } catch {
-      throw new DataError('parse', 'The club file is not valid JSON.')
+      throw new ClubsError('parse', 'The club file is not valid JSON.')
     }
     // The backend answers { count, clubs }. The static file is a plain list.
     return validateClubs(USE_BACKEND ? json?.clubs : json)
   } catch (error) {
-    if (error instanceof DataError) throw error
-    if (error?.name === 'AbortError') throw new DataError('timeout', 'The request took too long.')
-    throw new DataError('network', 'The club list could not be reached.')
+    if (error instanceof ClubsError) throw error
+    if (error?.name === 'AbortError') throw new ClubsError('timeout', 'The request took too long.')
+    throw new ClubsError('network', 'The club list could not be reached.')
   } finally {
     clearTimeout(timer)
   }

@@ -1,5 +1,4 @@
-// What the visitor sees while the club list loads, when it fails, when it is empty,
-// and when some records had to be left out.
+
 
 const buttonClass = 'mt-4 rounded-xl bg-raspberry px-5 py-2.5 font-semibold text-white hover:bg-raspberry-dark'
 
