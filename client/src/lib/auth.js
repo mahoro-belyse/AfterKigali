@@ -1,6 +1,3 @@
-// Sample sign-in that lives entirely in this browser (localStorage).
-// It is for practice: there is no server, so it is NOT real security.
-// Passwords are never stored as plain text: each one is salted and hashed first.
 
 const USERS_KEY = 'afterclass.users'
 const SESSION_KEY = 'afterclass.session'

@@ -1,6 +1,3 @@
-// The one place that talks to the backend.
-// Backend mode is switched on with VITE_USE_BACKEND=true (see .env.local).
-// Without it, the site works on its own, as before, so it still runs for reviewers and on Netlify.
 export const USE_BACKEND = import.meta.env.VITE_USE_BACKEND === 'true'
 
 export class ApiError extends Error {
@@ -8,15 +5,20 @@ export class ApiError extends Error {
     super(message)
     this.status = status
     this.code = code
-    this.fields = fields // field messages, for example { username: '...' }
+    this.fields = fields 
   }
 }
 
 // Calls /api/... on the backend. The sign-in cookie is sent automatically.
 export async function api(path, { method = 'GET', body } = {}) {
   let response
+  
+  // Get the backend URL from Netlify's environment variables. 
+  // If it's missing (like in local dev), it defaults to an empty string, which Vite proxies.
+  const BASE_URL = import.meta.env.VITE_API_URL || '';
+
   try {
-    response = await fetch(`/api${path}`, {
+    response = await fetch(`${BASE_URL}/api${path}`, {
       method,
       credentials: 'include',
       headers: body ? { 'Content-Type': 'application/json' } : undefined,

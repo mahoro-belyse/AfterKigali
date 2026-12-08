@@ -1,6 +1,3 @@
-// Rules for the weekly plan: saving it, the monthly total, and finding time clashes.
-// A plan is just a list of club IDs, saved per signed-in user in this browser.
-
 const planKey = (userId) => `afterclass.plan.${userId}`
 
 export const WEEK_DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
