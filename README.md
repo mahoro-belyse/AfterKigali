@@ -9,7 +9,7 @@ Built for the Ishvexa Hub Web Development Internship (November to December 2026)
 ## Live preview
 
 - **Frontend (Netlify):** https://afterkigali.netlify.app/
-- **Backend API (Render):** [add your Render address here, or delete this line]
+- **Backend API (Render):** https://afterkigali.onrender.com
 
 
 ## What you can do on the site
@@ -217,14 +217,6 @@ Errors always have this shape: `{ "error": { "code": "...", "message": "...", "f
 - Every input is checked with Zod before it is used.
 - `.env` files are never pushed to GitHub.
 - Only a nickname and a password are asked for when creating an account. Please use invented details and a password you do not use anywhere else. Sample accounts, plans, and messages may be deleted at any time.
-
-## Known limitations
-
-- This is a learning project, not a security-audited service. There is no email check and no password reset.
-- Some browsers block cookies that are shared between two different domains, so sign-in on the live preview may fail there. It works locally and in static mode.
-- On Render's free plan the first request after a pause can be slow.
-- A club with no time set can never be reported as a clash, because the site cannot know.
-- The client has no automated tests.
 
 ## Credits
 
