@@ -34,13 +34,14 @@ function setAuthCookie(res, user) {
   );
   res.cookie(config.cookieName, token, {
     httpOnly: true,
-    sameSite: 'lax',
+    // 'none' is required for cross-domain (Netlify -> Render) in production
+    // 'lax' is required for localhost development
+    sameSite: config.isProduction ? 'none' : 'lax', 
     path: '/',
     secure: config.isProduction,
     maxAge: config.cookieMaxAgeMs,
   });
 }
-
 // POST /api/auth/register
 router.post('/register', authLimiter, validateBody(RegisterSchema), async (req, res, next) => {
   try {
@@ -80,9 +81,14 @@ router.post('/login', authLimiter, validateBody(LoginSchema), async (req, res, n
   } catch (e) { next(e); }
 });
 
+
 // POST /api/auth/logout
 router.post('/logout', (_req, res) => {
-  res.clearCookie(config.cookieName, { path: '/' });
+  res.clearCookie(config.cookieName, { 
+    path: '/',
+    sameSite: config.isProduction ? 'none' : 'lax',
+    secure: config.isProduction
+  });
   res.status(204).end();
 });
 

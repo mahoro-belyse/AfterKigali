@@ -4,7 +4,8 @@ import { config } from './config.js';
 
 export async function connectDb(uri = config.mongoUri) {
   mongoose.set('strictQuery', true);
-  await mongoose.connect(uri, { serverSelectionTimeoutMS: 5000 });
+  // 30 seconds timeout to prevent cold-start crashes on Render
+  await mongoose.connect(uri, { serverSelectionTimeoutMS: 30000 });
   return mongoose.connection;
 }
 

@@ -8,9 +8,13 @@ const app = buildApp();
 async function main() {
   await connectDb();
   await seedClubsIfEmpty();
-  const server = app.listen(config.port, () => {
+  
+  // Render assigns a port dynamically. Locally, it uses your .env config (3001).
+  const port = process.env.PORT || config.port;
+  
+  const server = app.listen(port, '0.0.0.0', () => {
     // eslint-disable-next-line no-console
-    console.log(`AfterClass API listening on http://localhost:${config.port} (${config.nodeEnv})`);
+    console.log(`AfterClass API listening on port ${port} (${config.nodeEnv})`);
   });
 
   const shutdown = async (sig) => {
