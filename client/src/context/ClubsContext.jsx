@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
-import { loadClubs, validateClubs, DataError } from '../lib/clubsData.js'
+import { loadClubs, validateClubs,ClubsError } from '../lib/clubsData.js'
 
 const ClubsContext = createContext(null)
 
@@ -9,7 +9,7 @@ const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 // to see each state without editing any file. It does nothing in a production build.
 async function load() {
   const mode = import.meta.env.DEV ? new URLSearchParams(window.location.search).get('simulate') : null
-  if (mode === 'error') throw new DataError('network', 'Simulated failure')
+  if (mode === 'error') throw new ClubsError('network', 'Simulated failure')
   if (mode === 'empty') return validateClubs([])
   if (mode === 'slow') await wait(2500)
   const result = await loadClubs()

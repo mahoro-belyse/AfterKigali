@@ -7,7 +7,7 @@ const TIMEOUT_MS = 8000
 
 const ACTIVITY_IDS = ACTIVITIES.map((a) => a.id)
 
-// Renamed from DataError to ClubsError to match your other files
+
 export class ClubsError extends Error {
   constructor(kind, message) {
     super(message)
