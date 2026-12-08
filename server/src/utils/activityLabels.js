@@ -1,4 +1,3 @@
-// Maps internal activity ids to human labels. Used by search and by the frontend.
 export const ACTIVITY_LABELS = {
   coding: 'Coding',
   sports: 'Sports',

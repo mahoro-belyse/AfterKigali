@@ -1,4 +1,3 @@
-// Entry point for `npm start` / `npm run dev`.
 import { config } from './config.js';
 import { connectDb, disconnectDb } from './db.js';
 import { seedClubsIfEmpty } from './data/seed.js';

@@ -1,4 +1,3 @@
-// Builds the Express app; does NOT start listening.
 import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';

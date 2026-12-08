@@ -1,5 +1,3 @@
-// Reads and checks environment variables.
-// If something required is missing or too weak, we stop with a clear message.
 import 'dotenv/config';
 
 function required(name) {

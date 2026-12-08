@@ -2,7 +2,7 @@ import mongoose from 'mongoose';
 
 const UserSchema = new mongoose.Schema(
   {
-    _id: { type: String },            // uuid string from crypto.randomUUID()
+    _id: { type: String },            
     username: { type: String, required: true },
     usernameLower: { type: String, required: true, unique: true, index: true },
     passwordHash: { type: String, required: true },
